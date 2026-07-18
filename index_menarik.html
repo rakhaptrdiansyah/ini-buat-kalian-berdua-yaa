@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui;background:#6a8cff}
+body{background:linear-gradient(45deg,#7f7fd5,#86a8e7,#91eae4);background-size:300% 300%;animation:bg 10s infinite alternate}
+@keyframes bg{to{background-position:100% 100%}}
+.f{position:fixed;font-size:20px;animation:fall linear infinite;opacity:.8}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+.slide{position:absolute;inset:0;display:none;justify-content:center;align-items:center;flex-direction:column;padding:30px;text-align:center}
+.active{display:flex;animation:pop .6s}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.card{background:#ffffffdd;padding:24px;border-radius:24px;max-width:700px;color:#333;box-shadow:0 10px 30px #0003}
+h1{margin:0 0 10px}.nav{position:fixed;bottom:20px;width:100%;text-align:center}
+button{padding:12px 22px;border:0;border-radius:30px;margin:0 8px;background:#fff;cursor:pointer;font-weight:bold}
+</style></head><body>
+<div id=fx></div>
+<div class="slide active"><div class=card><h1>👋🤍</h1><h2>heyy kalian berdua!!</h2><p>aku punya sedikit pesan buat kalian...<br>siap? pencet <b>next</b> yaa! ✨</p></div></div>
+<div class=slide><div class=card><h1>💼☕</h1><p>semangat yaa buat kalian berdua yang lagi <b>super busy</b> akhir-akhir ini. i know things must be really exhausting... tapi aku yakin kalian bisa lewatin semuanya, one step at a time! 🌻</p></div></div>
+<div class=slide><div class=card><h1>😴💛</h1><p>jangan terlalu keras sama diri sendiri yaa. kalau capek, it's okay to take a little break. recharge dulu, baru lanjut lagi. kalian bukan robot kok 🤏🤍</p></div></div>
+<div class=slide><div class=card><h1>🌈✨</h1><p>thank you udah selalu ngelakuin yang terbaik. semua effort, waktu, dan kerja keras kalian pasti bakal kebayar dengan hasil yang indah. percaya deh! 🍀</p></div></div>
+<div class=slide><div class=card><h1>🐻💖</h1><p>remember... you're doing better than you think. keep going, don't give up, and always believe in yourselves. i'm rooting for both of you!! 🥹🤍</p></div></div>
+<div class=slide><div class=card><h1>🎉🎊</h1><h2>semangat terus yaaa!!</h2><p>kalian pasti bisaa!<br><br><b>sending virtual hug 🤍🫂</b></p></div></div>
+<div class=nav><button onclick="mv(-1)">⬅ Back</button><button onclick="mv(1)">Next ➡</button></div>
+<script>
+let s=[...document.querySelectorAll('.slide')],i=0;
+function mv(d){s[i].classList.remove('active');i=(i+d+s.length)%s.length;s[i].classList.add('active')}
+let e=['🤍','✨','🌸','💖','⭐'];
+for(let j=0;j<40;j++){let x=document.createElement('div');x.className='f';x.textContent=e[Math.floor(Math.random()*e.length)];
+x.style.left=Math.random()*100+'vw';x.style.animationDuration=5+Math.random()*6+'s';x.style.animationDelay=-Math.random()*8+'s';document.body.appendChild(x);}
+</script></body></html>
